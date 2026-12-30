@@ -1,5 +1,7 @@
 # Ember
 
+[Download the verified weights and model card on Hugging Face](https://huggingface.co/BhanuAC/ember-gpt)
+
 [Watch the short walkthrough](docs/walkthrough.mp4)
 
 ```mermaid
