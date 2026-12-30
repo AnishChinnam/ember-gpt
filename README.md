@@ -1,5 +1,7 @@
 # Ember
 
+[Open the interactive demo](https://anishchinnam.github.io/ember-gpt/) · Recorded examples online, live inference locally.
+
 A byte-level GPT trained from random weights on [Alice’s Adventures in Wonderland](https://www.gutenberg.org/ebooks/11). Explore the learning curve and test the difference between memorization and generalization.
 
 ## Reproduce with Python 3.11
