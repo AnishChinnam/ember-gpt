@@ -54,8 +54,22 @@ $("example").onchange = choose;
 choose();
 $("mode").textContent = live
   ? "Run the trained checkpoint locally or inspect a recorded example."
-  : "Recorded outputs from the trained model. Run the Python server for live inference.";
-$("live").hidden = !live;
+  : "Generate answers in your browser. The tiny model mostly recalls training examples.";
+$("live").hidden = false;
+let worker;
+function browserAnswer(text) {
+  return new Promise((resolve, reject) => {
+    worker ||= new Worker("worker.js");
+    worker.onmessage = ({ data }) =>
+      data.error ? reject(Error(data.error)) : resolve(data.answer);
+    worker.onerror = () => {
+      worker.terminate();
+      worker = null;
+      reject(Error("Model unavailable"));
+    };
+    worker.postMessage(text);
+  });
+}
 $("live").onsubmit = async (e) => {
   e.preventDefault();
   const btn = e.target.querySelector("button");
@@ -65,6 +79,11 @@ $("live").onsubmit = async (e) => {
   $("expected").textContent = "";
   $("tag").textContent = "Live inference";
   try {
+    if (!live) {
+      $("answer").textContent =
+        (await browserAnswer($("question").value)) || "No tokens generated.";
+      return;
+    }
     const res = await fetch("/api/run", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
