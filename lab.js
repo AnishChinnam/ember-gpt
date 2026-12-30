@@ -3,36 +3,6 @@ const $ = (id) => document.getElementById(id),
   live = location.port === "8762" && location.hostname === "127.0.0.1";
 $("params").textContent = r.parameters.toLocaleString("en-US");
 $("runtime").textContent = r.total_seconds + " s";
-let curves = "";
-for (let i = 0; i < 89; i++) {
-  let path = "";
-  for (let j = 0; j <= 160; j++) {
-    const t = (j * Math.PI) / 80,
-      a = t + i * 0.015,
-      rad =
-        173 +
-        42 * Math.sin(t * 3 + i * 0.041) +
-        14 * Math.cos(t * 6 + i * 0.075) +
-        i * 0.33;
-    path +=
-      (j ? "L" : "M") +
-      (295 + rad * Math.cos(a) * 0.96).toFixed(1) +
-      " " +
-      (298 + rad * Math.sin(a) * 1.08).toFixed(1);
-  }
-  curves +=
-    '<path d="' +
-    path +
-    'Z" stroke="hsl(' +
-    (9 + i * 0.32) +
-    " 100% " +
-    (49 + i * 0.3) +
-    '%)"/>';
-}
-$("fire").innerHTML =
-  '<defs><radialGradient id="h"><stop stop-color="#ff4e08" stop-opacity=".52"/><stop offset="1" stop-color="#fd4000" stop-opacity="0"/></radialGradient></defs><circle cx="300" cy="300" r="295" fill="url(#h)"/><g fill="none" stroke-width="1.15">' +
-  curves +
-  "</g>";
 const points = r.points,
   x = (i) => 38 + (i * 552) / (points.length - 1),
   y = (v) => 225 - v * 34;
