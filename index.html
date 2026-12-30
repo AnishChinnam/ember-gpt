@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ember — A tiny language model</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="run.js"></script>
+    <script defer src="lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <b><i></i> Ember Research</b>
+      <nav>
+        <a href="#experiment">Training</a><a href="#chat">Try the model ↓</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Ember<span>.</span></h1>
+          <p>
+            A small language model trained from scratch on
+            <em>Alice’s Adventures in Wonderland.</em>
+          </p>
+          <a class="primary" href="#chat">Talk to Ember <span>↘</span></a>
+        </div>
+        <svg id="fire" viewBox="0 0 600 600" aria-hidden="true"></svg>
+      </section>
+      <div class="stats">
+        <div><strong id="params"></strong>parameters</div>
+        <div><strong>2</strong>transformer blocks</div>
+        <div><strong>96</strong>bytes of context</div>
+        <div><strong id="runtime"></strong>local CPU time</div>
+      </div>
+      <section id="experiment">
+        <div>
+          <h2>Learning the text</h2>
+          <p>
+            The model predicts one byte at a time. Lower loss means its
+            predictions better match the book. The final 10% of the text was
+            reserved for validation.
+          </p>
+          <p class="key">● Training &nbsp; <span>● Validation</span></p>
+          <output id="score"></output>
+        </div>
+        <div>
+          <svg
+            id="loss"
+            viewBox="0 0 610 260"
+            role="img"
+            aria-label="Training and validation loss by step"
+          ></svg
+          ><input
+            type="range"
+            aria-label="Inspect training step"
+            id="step"
+            min="0"
+          />
+        </div>
+      </section>
+      <section id="chat">
+        <div>
+          <h2>Ask Alice</h2>
+          <p id="mode"></p>
+          <label>Choose an example<select id="example"></select></label>
+          <form hidden id="live">
+            <label
+              >Ask a short question<input
+                id="question"
+                required
+                maxlength="80"
+                value="Who is Alice?" /></label
+            ><button class="primary">Generate ↗</button>
+          </form>
+        </div>
+        <div class="output">
+          <div id="tag"></div>
+          <blockquote id="answer" aria-live="polite"></blockquote>
+          <small id="expected"></small>
+        </div>
+      </section>
+      <section id="limits">
+        <div>
+          <h2>Memory or meaning?</h2>
+          <p>
+            After fine-tuning on twelve short exchanges, Ember could repeat
+            them. A small test with six new phrasings exposed how brittle that
+            memory was.
+          </p>
+        </div>
+        <div id="meter"></div>
+      </section>
+      <footer>
+        Ember GPT &nbsp; / &nbsp; Byte-level transformer &nbsp; · &nbsp;
+        <a href="https://www.gutenberg.org/ebooks/11">Read the source text ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>
