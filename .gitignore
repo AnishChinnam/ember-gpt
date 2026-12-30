@@ -3,3 +3,4 @@ alice.txt
 .venv/
 __pycache__/
 .env
+ember-weights.zip

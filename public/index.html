@@ -107,8 +107,37 @@
         </div>
         <div id="meter"></div>
       </section>
-      <footer><a href="https://github.com/AnishChinnam/ember-gpt">Source on GitHub ↗</a> &nbsp; · &nbsp; 
-        Ember GPT &nbsp; / &nbsp; Byte-level transformer &nbsp; · &nbsp;
+      <section>
+        <div>
+          <h2>How much needs to change?</h2>
+          <p>
+            On the same 12 questions, rank-8 LoRA updated 4.3% of the parameters
+            and matched full fine-tuning. Both missed five of six reworded
+            questions.
+          </p>
+          <a
+            href="https://github.com/AnishChinnam/ember-gpt/blob/main/ablation.json"
+            >Inspect the experiment ↗</a
+          >
+        </div>
+        <div>
+          <label
+            >Full fine-tuning · 282,113 weights<meter
+              value="282113"
+              max="282113"
+            ></meter
+          ></label>
+          <label
+            >LoRA · 12,040 weights<meter value="12040" max="282113"></meter
+          ></label>
+        </div>
+      </section>
+      <footer>
+        <a href="https://github.com/AnishChinnam/ember-gpt"
+          >Source on GitHub ↗</a
+        >
+        &nbsp; · &nbsp; Ember GPT &nbsp; / &nbsp; Byte-level transformer &nbsp;
+        · &nbsp;
         <a href="https://www.gutenberg.org/ebooks/11">Read the source text ↗</a>
         <a href="#top">Back to top ↑</a>
       </footer>

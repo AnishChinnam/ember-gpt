@@ -1,0 +1,42 @@
+{
+  "validation_bytes": 15110,
+  "bpe_tokens": 9307,
+  "merges": 64,
+  "sizes": [
+    {
+      "depth": 1,
+      "parameters": 170561,
+      "validation": 2.228497266769409,
+      "steps": 300,
+      "device": "cpu"
+    },
+    {
+      "depth": 2,
+      "parameters": 282113,
+      "validation": 2.2423881590366364,
+      "steps": 300,
+      "device": "cpu"
+    },
+    {
+      "depth": 3,
+      "parameters": 393665,
+      "validation": 2.137598216533661,
+      "steps": 300,
+      "device": "cpu"
+    }
+  ],
+  "tuning": [
+    {
+      "method": "full",
+      "trainable": 282113,
+      "recall": 12,
+      "unseen": 1
+    },
+    {
+      "method": "rank-8 LoRA",
+      "trainable": 12040,
+      "recall": 12,
+      "unseen": 1
+    }
+  ]
+}

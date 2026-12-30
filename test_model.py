@@ -23,3 +23,22 @@ class ModelTests(unittest.TestCase):
     def test_limit(self):
         with self.assertRaises(ValueError):
             respond(dict(mode="chat", text="é" * 41))
+
+
+class Experiments(unittest.TestCase):
+    def test_round_trip(self):
+        from experiments import BPE
+
+        codec = BPE()
+        data = list("hello héllo hello".encode())
+        self.assertEqual(codec.decode(codec.fit(data, 4)), data)
+        self.assertEqual(codec.decode(codec.encode(data)), data)
+
+    def test_browser_size(self):
+        import json
+
+        layout = json.loads(Path("public/layout.json").read_text())
+        self.assertEqual(
+            sum(n for _, n in layout.values()) * 4,
+            Path("public/ember.bin").stat().st_size,
+        )

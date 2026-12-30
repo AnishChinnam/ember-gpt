@@ -1,6 +1,13 @@
 # Ember
 
-[Open the interactive demo](https://anishchinnam.github.io/ember-gpt/) · Recorded examples online, live inference locally.
+[Watch the short walkthrough](docs/walkthrough.mp4)
+
+```mermaid
+flowchart LR
+    Book --> Bytes --> Decoder --> Checkpoint --> Browser
+```
+
+[Open the interactive demo](https://anishchinnam.github.io/ember-gpt/) · Live browser inference and local PyTorch inference.
 
 A byte-level GPT trained from random weights on [Alice’s Adventures in Wonderland](https://www.gutenberg.org/ebooks/11). Explore the learning curve and test the difference between memorization and generalization.
 
@@ -19,3 +26,11 @@ Open http://127.0.0.1:8762/ for live inference. The public directory also works 
 The decoder uses two causal blocks, four attention heads, width 96 and a 96-byte context. After 1,200 pretraining steps the validation cross-entropy fell from 5.735 to 1.5592 nats per byte on sampled windows from the last 10% of the text. One book and one seed limit what this tells us about new text.
 
 260 additional steps fit 12 question-answer pairs. Greedy decoding matched 12 training answers exactly but only 1 of 6 reworded prompts. This is a study of memorization. It cannot reliably answer open-ended questions. The site exposes the misses so you can inspect them directly. Local CPU timing varies by machine.
+
+### Reproduce the comparison
+
+Run `python experiments.py` after the baseline. The 300-step depth sweep supports automatic mixed precision on CUDA and atomic checkpoints every 50 updates. Use `python experiments.py --resume` to continue that sweep. The separate 64-merge BPE experiment encoded 15,110 validation bytes as 9,307 tokens. The deployed model still uses bytes.
+
+[Experiment results](ablation.json) cover 1, 2 and 3 decoder blocks on CPU and rank-8 LoRA vs full answer tuning. LoRA used 12,040 trainable weights compared with 282,113 for full tuning. Both scored 12/12 on training examples and 1/6 on unseen phrasing. Single-seed comparisons are exploratory.
+
+Run `python export_web.py` to refresh the browser worker tensors. Key/value caches reset when learned position embeddings shift at the context boundary. [Model card](MODEL_CARD.md). Install safetensors and huggingface_hub for `python publish_model.py` to create the weights archive. Explicit publication requires --publish USER/REPO and an authenticated Hugging Face account.
