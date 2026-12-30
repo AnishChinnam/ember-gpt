@@ -8,26 +8,41 @@
     <link rel="stylesheet" href="style.css" />
     <script defer src="run.js"></script>
     <script defer src="lab.js"></script>
+    <link
+      rel="preload"
+      href="display.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="cover.css" />
   </head>
   <body>
+    <div class="poster" id="top">
+      <div class="mast">
+        <span>Language model</span><a href="#experiment">Explore training ↘</a>
+      </div>
+      <h1>Ember</h1>
+      <img
+        src="scene.svg"
+        width="1000"
+        height="660"
+        alt=""
+        fetchpriority="high"
+      />
+      <div class="glint"></div>
+      <div class="edge">
+        <p>Test what a tiny transformer remembers from Alice in Wonderland.</p>
+        <a href="#chat">Ask Ember <span>↓</span></a>
+      </div>
+    </div>
     <header>
-      <b><i></i> Ember Research</b>
+      <b><i></i> Ember</b>
       <nav>
         <a href="#experiment">Training</a><a href="#chat">Try the model ↓</a>
       </nav>
     </header>
     <main>
-      <section class="hero">
-        <div>
-          <h1>Ember<span>.</span></h1>
-          <p>
-            A small language model trained from scratch on
-            <em>Alice’s Adventures in Wonderland.</em>
-          </p>
-          <a class="primary" href="#chat">Talk to Ember <span>↘</span></a>
-        </div>
-        <svg id="fire" viewBox="0 0 600 600" aria-hidden="true"></svg>
-      </section>
       <div class="stats">
         <div><strong id="params"></strong>parameters</div>
         <div><strong>2</strong>transformer blocks</div>
@@ -95,6 +110,7 @@
       <footer>
         Ember GPT &nbsp; / &nbsp; Byte-level transformer &nbsp; · &nbsp;
         <a href="https://www.gutenberg.org/ebooks/11">Read the source text ↗</a>
+        <a href="#top">Back to top ↑</a>
       </footer>
     </main>
   </body>

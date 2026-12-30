@@ -61,17 +61,7 @@ section {
   padding: 7vw 0;
   border-bottom: 1px solid #ffffff30;
 }
-.hero {
-  padding: 0;
-  gap: 0;
-  grid-template-columns: 46% 54%;
-  position: relative;
-}
-.hero > div {
-  z-index: 1;
-  padding: 58px 0;
-}
-h1,
+
 h2,
 blockquote {
   font:
@@ -90,11 +80,7 @@ p {
   color: #dbccba;
   font-size: clamp(16px, 1.38vw, 20px);
 }
-.hero p {
-  margin: 24px 0 32px;
-  font-size: clamp(18px, 1.8vw, 27px);
-  max-width: 29ch;
-}
+
 .primary {
   display: inline-flex;
   gap: 28px;
@@ -114,7 +100,7 @@ svg {
   width: 100%;
   display: block;
 }
-span,
+main span,
 #tag,
 small {
   color: #ff9367;
@@ -122,9 +108,7 @@ small {
 .primary span {
   color: inherit;
 }
-#fire {
-  max-height: 76vh;
-}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -184,15 +168,6 @@ meter::-webkit-meter-optimum-value {
   html {
     scroll-behavior: smooth;
   }
-  #fire {
-    animation: light 1.1s ease-out;
-  }
-  @keyframes light {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-  }
 }
 @media (max-width: 720px) {
   header {
@@ -201,7 +176,7 @@ meter::-webkit-meter-optimum-value {
   nav a:first-child {
     display: none;
   }
-  .hero,
+
   section {
     grid-template-columns: 100%;
     gap: 22px;
@@ -209,18 +184,7 @@ meter::-webkit-meter-optimum-value {
   section {
     padding: 46px 0;
   }
-  .hero > div {
-    padding: 44px 0 0;
-  }
-  h1 {
-    font-size: 25vw;
-  }
-  .hero p {
-    margin: 16px 0 20px;
-  }
-  #fire {
-    height: 75vw;
-  }
+
   .stats {
     grid-template-columns: 1fr 1fr;
     font-size: 14px;
