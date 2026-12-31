@@ -1,5 +1,9 @@
 # Ember
 
+[![CI](https://github.com/AnishChinnam/ember-gpt/actions/workflows/verify.yml/badge.svg)](https://github.com/AnishChinnam/ember-gpt/actions/workflows/verify.yml)
+
+**Ember is a byte-level transformer trained from random weights in PyTorch.** Validation loss fell from 5.74 to 1.56 nats per byte in 1,200 steps. It reproduced 12 of 12 training answers but only 1 of 6 reworded prompts, so the study focuses on that gap between memorization and generalization.
+
 [Download the verified weights and model card on Hugging Face](https://huggingface.co/BhanuAC/ember-gpt)
 
 [Watch the short walkthrough](docs/walkthrough.mp4)
