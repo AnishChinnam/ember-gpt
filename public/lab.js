@@ -89,10 +89,15 @@ $("live").onsubmit = async (e) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: $("question").value, mode: "chat" }),
     });
+    if (!res.ok) throw Error("Use 1 to 80 UTF-8 bytes, or check the server.");
     $("answer").textContent =
       (await res.json()).answer || "No tokens generated.";
-  } catch {
-    $("answer").textContent = "Use a shorter question or check the server.";
+  } catch (err) {
+    // The worker reports why it refused, e.g. a question over 80 UTF-8 bytes.
+    $("answer").textContent =
+      err instanceof TypeError || !err?.message
+        ? "Use a shorter question or check the server."
+        : err.message;
   } finally {
     btn.disabled = false;
     $("example").disabled = false;
