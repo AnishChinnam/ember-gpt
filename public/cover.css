@@ -237,3 +237,15 @@ section {
     padding: 10px 16px;
   }
 }
+
+@media(prefers-reduced-motion:no-preference){
+  .poster h1{animation:imprint 1.2s cubic-bezier(.22,.76,.18,1) backwards}
+  .poster img{animation:open-book 1s .28s cubic-bezier(.22,.76,.18,1) backwards}
+  @keyframes imprint{
+    0%{transform:translateY(23svh) scale(.25);letter-spacing:.12em;opacity:0}
+    18%{opacity:1}
+    100%{transform:none}
+  }
+  @keyframes open-book{from{clip-path:inset(80% 50% 0);scale:.84}to{clip-path:inset(0);scale:1}}
+}
+@media(min-width:900px){.poster .edge p{font-size:clamp(23px,2.1vw,40px);max-width:22ch;letter-spacing:-.045em}}
