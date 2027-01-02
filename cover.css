@@ -176,8 +176,9 @@ section {
   .edge a {
     transition: transform 0.25s;
   }
-  .edge a:hover {
-    transform: translateY(-4px);
+  @media (hover: hover) and (pointer: fine) {
+    .edge a:hover span { transform: translateY(3px); }
+    .edge a span { transition: transform 150ms ease-out; }
   }
   @keyframes enter {
     from {
@@ -249,3 +250,13 @@ section {
   @keyframes open-book{from{clip-path:inset(80% 50% 0);scale:.84}to{clip-path:inset(0);scale:1}}
 }
 @media(min-width:900px){.poster .edge p{font-size:clamp(23px,2.1vw,40px);max-width:22ch;letter-spacing:-.045em}}
+
+.poster .mast a, .poster .edge a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.poster .mast a { margin-block: -11px; }
+.poster a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.poster:focus-within :is(.mast, .edge) { animation: none; }
