@@ -72,12 +72,17 @@ $("example").onchange = choose;
 choose();
 $("mode").textContent = live
   ? "Run the trained checkpoint locally or inspect a recorded example."
-  : "Generate answers in your browser. The tiny model mostly recalls training examples.";
+  : "This 282K-parameter model was trained from scratch and runs in this tab, with no server. It mostly recalls its training examples.";
 $("live").hidden = false;
 let worker;
+const startWorker = () => (worker ||= new Worker("worker.js"));
+// Start downloading the 1.1 MB of weights as soon as someone reaches for the form.
+if (!live)
+  for (const type of ["focusin", "pointerenter"])
+    $("live").addEventListener(type, startWorker, { once: true });
 function browserAnswer(text) {
   return new Promise((resolve, reject) => {
-    worker ||= new Worker("worker.js");
+    startWorker();
     worker.onmessage = ({ data }) =>
       data.error ? reject(Error(data.error)) : resolve(data.answer);
     worker.onerror = () => {
@@ -98,8 +103,13 @@ $("live").onsubmit = async (e) => {
   $("tag").textContent = "Live inference";
   try {
     if (!live) {
+      const start = performance.now();
       $("answer").textContent =
         (await browserAnswer($("question").value)) || "No tokens generated.";
+      $("expected").textContent =
+        "Answered in your browser in " +
+        Math.round(performance.now() - start) +
+        " ms";
       return;
     }
     const res = await fetch("/api/run", {
