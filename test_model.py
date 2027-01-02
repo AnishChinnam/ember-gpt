@@ -34,6 +34,19 @@ class Experiments(unittest.TestCase):
         self.assertEqual(codec.decode(codec.fit(data, 4)), data)
         self.assertEqual(codec.decode(codec.encode(data)), data)
 
+    def test_site_matches_seed_study(self):
+        import json
+
+        html = Path("public/index.html").read_text()
+        results = json.loads(Path("seed-results.json").read_text())["results"]
+        for key, label in [("full", "Full fine-tuning"), ("LoRA", "LoRA")]:
+            mean, sd = results[key]["mean_and_sample_sd"]["rephrased"]
+            self.assertIn(f"{label} · {mean:g} ± {sd:g} of 4", html)
+        mean, _ = results["Ratcliff-Obershelp"]["mean_and_sample_sd"]["rephrased"]
+        self.assertIn(f"Nearest question · {mean:g} of 4", html)
+        for run in results.values():  # the footnote says every method got 0
+            self.assertEqual(run["mean_and_sample_sd"]["withheld"][0], 0)
+
     def test_browser_size(self):
         import json
 

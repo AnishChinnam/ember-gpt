@@ -236,3 +236,9 @@ meter::-webkit-meter-optimum-value {
   width: auto;
   margin-inline: 6.5% 3.3%;
 }
+#seeds small {
+  display: block;
+  max-width: 44ch;
+  color: #a8968a;
+  text-wrap: pretty;
+}
