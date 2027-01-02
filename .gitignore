@@ -4,3 +4,4 @@ alice.txt
 __pycache__/
 .env
 ember-weights.zip
+.ruff_cache/
