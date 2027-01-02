@@ -173,7 +173,7 @@ meter::-webkit-meter-optimum-value {
   header {
     font-size: 14px;
   }
-  nav a:first-child {
+  header nav a:first-child {
     display: none;
   }
 
