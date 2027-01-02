@@ -4,6 +4,10 @@
 
 **Ember is a byte-level transformer trained from random weights in PyTorch.** Validation loss fell from 5.74 to 1.56 nats per byte in 1,200 steps. It reproduced 12 of 12 training answers but only 1 of 6 reworded prompts, so the study focuses on that gap between memorization and generalization.
 
+**12/12 on training questions. 1/6 on unseen phrasing.** Both LoRA and full tuning reached the same result. [Experiment data](ablation.json)
+
+Next I would split questions by underlying fact before training, then evaluate new wording and unseen facts separately across multiple seeds. Six rephrasings are too few to establish generalization.
+
 [Download the verified weights and model card on Hugging Face](https://huggingface.co/BhanuAC/ember-gpt)
 
 [Watch the short walkthrough](docs/walkthrough.mp4)
