@@ -268,3 +268,13 @@ meter::-webkit-meter-optimum-value {
   color: #a8968a;
   text-wrap: pretty;
 }
+:is(input, select):focus-visible {
+  outline: 2px solid #ff9367;
+  outline-offset: 2px;
+}
+/* The chart scales down with its column, so its labels need larger viewBox units on phones. */
+@media (max-width: 720px) {
+  #loss {
+    font-size: 20px;
+  }
+}
