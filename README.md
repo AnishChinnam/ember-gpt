@@ -40,7 +40,10 @@ A byte-level GPT trained from random weights on [Alice’s Adventures in Wonderl
     python train.py
     python infer.py
     python -m unittest
+    node test_web.cjs
     python serve.py
+
+`node test_web.cjs` (Node 22) runs the browser decoder in `public/worker.js` on all 18 recorded prompts and checks that it reproduces the PyTorch answers exactly.
 
 Open http://127.0.0.1:8762/ for live inference. The public directory also works as a static report. Training downloads the book using curl and records its SHA-256 in results.json. Checkpoints and corpus stay local.
 
@@ -57,3 +60,14 @@ Run `python experiments.py` after the baseline. The 300-step depth sweep support
 [Experiment results](ablation.json) cover 1, 2 and 3 decoder blocks on CPU and rank-8 LoRA vs full answer tuning. LoRA used 12,040 trainable weights compared with 282,113 for full tuning. Both scored 12/12 on training examples and 1/6 on unseen phrasing. Single-seed comparisons are exploratory.
 
 Run `python export_web.py` to refresh the browser worker tensors. Key/value caches reset when learned position embeddings shift at the context boundary. [Model card](MODEL_CARD.md). Install safetensors and huggingface_hub for `python publish_model.py` to create the weights archive. Explicit publication requires --publish USER/REPO and an authenticated Hugging Face account.
+
+## Publishing the site
+
+The gh-pages branch holds a copy of `public/` at its root and nothing else. After CI passes on main:
+
+    git worktree add ../ember-pages gh-pages
+    rsync -a --delete --exclude .git public/ ../ember-pages/
+    git -C ../ember-pages add -A
+    git -C ../ember-pages commit -m "Publish site from main"
+    git -C ../ember-pages push origin gh-pages
+    git worktree remove ../ember-pages
