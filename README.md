@@ -6,7 +6,20 @@
 
 **12/12 on training questions. 1/6 on unseen phrasing.** Both LoRA and full tuning reached the same result. [Experiment data](ablation.json)
 
-Next I would split questions by underlying fact before training, then evaluate new wording and unseen facts separately across multiple seeds. Six rephrasings are too few to establish generalization.
+## Does new wording survive a change of seed?
+
+[Prompts, predictions and scores](seed-results.json) · [Reproduction script](seed_study.py)
+
+Run `python seed_study.py` with the same base checkpoint. I withheld the author and late character from QA training, leaving ten pairs. Full tuning and rank-8 LoRA each used 260 updates with six randomly sampled examples per step. Values are exact matches, mean ± sample standard deviation over seeds 41, 42 and 43. The deterministic nearest-question baseline uses Python SequenceMatcher and copies the nearest training answer.
+
+| Method | Training /10 | Reworded /4 | Withheld /4 |
+|---|---:|---:|---:|
+| Nearest question | 10 | 3 | 0 |
+| Full tuning | 10 ± 0 | 1.33 ± 0.58 | 0 ± 0 |
+| LoRA | 10 ± 0 | 1 ± 0 | 0 ± 0 |
+
+The simple baseline won on rewordings. Four withheld questions cover just two facts, each asked twice. Those facts may occur in pretraining. Seeds vary tuning only. The original 12-question run below used a different split.
+
 
 [Download the verified weights and model card on Hugging Face](https://huggingface.co/BhanuAC/ember-gpt)
 

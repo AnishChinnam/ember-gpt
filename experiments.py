@@ -119,8 +119,8 @@ def sizes(depth, data, valid, digest):
         )
 
 
-def tune(lora):
-    torch.manual_seed(41)
+def tune(lora, seed=41, rows=None):
+    torch.manual_seed(seed)
     m = GPT()
     m.load_state_dict(load("base").state_dict())
     if lora:
@@ -132,7 +132,7 @@ def tune(lora):
     opt = torch.optim.AdamW([p for p in m.parameters() if p.requires_grad], lr=0.001)
     seqs = []
     targets = []
-    for q, a in pairs:
+    for q, a in (pairs if rows is None else rows):
         prompt = encode(chat_prompt(q))
         s = prompt + encode(a) + [END]
         seqs.append(torch.tensor(s[:-1]))
@@ -144,10 +144,17 @@ def tune(lora):
     x, y = pad(seqs, END), pad(targets, -100)
     for _ in range(260):
         opt.zero_grad()
-        loss = nn.functional.cross_entropy(m(x).flatten(0, 1), y.flatten())
+        if rows is None:
+            inputs, labels = x, y
+        else:
+            idx = torch.randint(len(rows), (6,))
+            inputs, labels = x[idx], y[idx]
+        loss = nn.functional.cross_entropy(m(inputs).flatten(0, 1), labels.flatten())
         loss.backward()
         nn.utils.clip_grad_norm_(m.parameters(), 1)
         opt.step()
+    if rows is not None:
+        return m.eval()
     tests = json.loads(
         Path("public/run.js").read_text().split("=", 1)[1].rstrip(";\n")
     )["unseen"]

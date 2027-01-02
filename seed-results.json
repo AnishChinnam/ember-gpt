@@ -1,0 +1,376 @@
+{
+  "prompts": {
+    "train": [
+      [
+        "Who is Alice?",
+        "A curious girl."
+      ],
+      [
+        "What does Alice follow?",
+        "A white rabbit."
+      ],
+      [
+        "Who loves tea?",
+        "The Mad Hatter."
+      ],
+      [
+        "Who smiles?",
+        "The Cheshire Cat."
+      ],
+      [
+        "What is the setting?",
+        "Wonderland."
+      ],
+      [
+        "What does Alice drink?",
+        "A mysterious potion."
+      ],
+      [
+        "What does Alice eat?",
+        "A little cake."
+      ],
+      [
+        "Who rules Wonderland?",
+        "The Queen of Hearts."
+      ],
+      [
+        "Hello",
+        "Hello, Alice!"
+      ],
+      [
+        "Where are we?",
+        "In Wonderland."
+      ]
+    ],
+    "rephrased": [
+      [
+        "What is the name of this place?",
+        "Wonderland."
+      ],
+      [
+        "Who has a grin?",
+        "The Cheshire Cat."
+      ],
+      [
+        "What did Alice sip?",
+        "A mysterious potion."
+      ],
+      [
+        "Who likes tea?",
+        "The Mad Hatter."
+      ]
+    ],
+    "withheld": [
+      [
+        "Who wrote Alice?",
+        "Lewis Carroll."
+      ],
+      [
+        "Who is late?",
+        "The White Rabbit."
+      ],
+      [
+        "Which animal is late?",
+        "The White Rabbit."
+      ],
+      [
+        "Who wrote the book?",
+        "Lewis Carroll."
+      ]
+    ]
+  },
+  "results": {
+    "Ratcliff-Obershelp": {
+      "runs": [
+        {
+          "seed": null,
+          "scores": {
+            "train": 10,
+            "rephrased": 3,
+            "withheld": 0
+          },
+          "outputs": {
+            "train": [
+              "A curious girl.",
+              "A white rabbit.",
+              "The Mad Hatter.",
+              "The Cheshire Cat.",
+              "Wonderland.",
+              "A mysterious potion.",
+              "A little cake.",
+              "The Queen of Hearts.",
+              "Hello, Alice!",
+              "In Wonderland."
+            ],
+            "rephrased": [
+              "Wonderland.",
+              "A curious girl.",
+              "A mysterious potion.",
+              "The Mad Hatter."
+            ],
+            "withheld": [
+              "A curious girl.",
+              "A curious girl.",
+              "A curious girl.",
+              "The Mad Hatter."
+            ]
+          }
+        }
+      ],
+      "mean_and_sample_sd": {
+        "train": [
+          10,
+          null
+        ],
+        "rephrased": [
+          3,
+          null
+        ],
+        "withheld": [
+          0,
+          null
+        ]
+      }
+    },
+    "full": {
+      "runs": [
+        {
+          "seed": 41,
+          "scores": {
+            "train": 10,
+            "rephrased": 1,
+            "withheld": 0
+          },
+          "outputs": {
+            "train": [
+              "A curious girl.",
+              "A white rabbit.",
+              "The Mad Hatter.",
+              "The Cheshire Cat.",
+              "Wonderland.",
+              "A mysterious potion.",
+              "A little cake.",
+              "The Queen of Hearts.",
+              "Hello, Alice!",
+              "In Wonderland."
+            ],
+            "rephrased": [
+              "The Queen of Hearts.",
+              "Wonderland.",
+              "A white rabbit.",
+              "The Mad Hatter."
+            ],
+            "withheld": [
+              "A curious girl.",
+              "Wonderland.",
+              "The Queen of Hearts.",
+              "A Che Queen of Hearts."
+            ]
+          }
+        },
+        {
+          "seed": 42,
+          "scores": {
+            "train": 10,
+            "rephrased": 2,
+            "withheld": 0
+          },
+          "outputs": {
+            "train": [
+              "A curious girl.",
+              "A white rabbit.",
+              "The Mad Hatter.",
+              "The Cheshire Cat.",
+              "Wonderland.",
+              "A mysterious potion.",
+              "A little cake.",
+              "The Queen of Hearts.",
+              "Hello, Alice!",
+              "In Wonderland."
+            ],
+            "rephrased": [
+              "The Queen of Hearts.",
+              "Wonderland.",
+              "A mysterious potion.",
+              "The Mad Hatter."
+            ],
+            "withheld": [
+              "A curious girl.",
+              "Wonderland.",
+              "The Queen of Hearts.",
+              "A Che Queen of Hearts."
+            ]
+          }
+        },
+        {
+          "seed": 43,
+          "scores": {
+            "train": 10,
+            "rephrased": 1,
+            "withheld": 0
+          },
+          "outputs": {
+            "train": [
+              "A curious girl.",
+              "A white rabbit.",
+              "The Mad Hatter.",
+              "The Cheshire Cat.",
+              "Wonderland.",
+              "A mysterious potion.",
+              "A little cake.",
+              "The Queen of Hearts.",
+              "Hello, Alice!",
+              "In Wonderland."
+            ],
+            "rephrased": [
+              "The Mad Hatter.",
+              "Wonderland.",
+              "A mysterious girl.",
+              "The Mad Hatter."
+            ],
+            "withheld": [
+              "A curious girl.",
+              "A curious girl.",
+              "The Queen of Hearts.",
+              "A mysterious girl."
+            ]
+          }
+        }
+      ],
+      "mean_and_sample_sd": {
+        "train": [
+          10,
+          0.0
+        ],
+        "rephrased": [
+          1.33,
+          0.58
+        ],
+        "withheld": [
+          0,
+          0.0
+        ]
+      }
+    },
+    "LoRA": {
+      "runs": [
+        {
+          "seed": 41,
+          "scores": {
+            "train": 10,
+            "rephrased": 1,
+            "withheld": 0
+          },
+          "outputs": {
+            "train": [
+              "A curious girl.",
+              "A white rabbit.",
+              "The Mad Hatter.",
+              "The Cheshire Cat.",
+              "Wonderland.",
+              "A mysterious potion.",
+              "A little cake.",
+              "The Queen of Hearts.",
+              "Hello, Alice!",
+              "In Wonderland."
+            ],
+            "rephrased": [
+              "A Ceeling.",
+              "Wonderland.",
+              "A mystering rabbit.",
+              "The Mad Hatter."
+            ],
+            "withheld": [
+              "A withing cute rabbit.",
+              "I make.",
+              "A Wonderlow Whe cand.",
+              "The Mad Heartle Hast."
+            ]
+          }
+        },
+        {
+          "seed": 42,
+          "scores": {
+            "train": 10,
+            "rephrased": 1,
+            "withheld": 0
+          },
+          "outputs": {
+            "train": [
+              "A curious girl.",
+              "A white rabbit.",
+              "The Mad Hatter.",
+              "The Cheshire Cat.",
+              "Wonderland.",
+              "A mysterious potion.",
+              "A little cake.",
+              "The Queen of Hearts.",
+              "Hello, Alice!",
+              "In Wonderland."
+            ],
+            "rephrased": [
+              "A",
+              "What Wonderland.",
+              "A with.",
+              "The Mad Hatter."
+            ],
+            "withheld": [
+              "The Matterious of Hearioust.",
+              "A cu knd Wollous Mousterlare gan.",
+              "The MAste gar.",
+              "There Cat."
+            ]
+          }
+        },
+        {
+          "seed": 43,
+          "scores": {
+            "train": 10,
+            "rephrased": 1,
+            "withheld": 0
+          },
+          "outputs": {
+            "train": [
+              "A curious girl.",
+              "A white rabbit.",
+              "The Mad Hatter.",
+              "The Cheshire Cat.",
+              "Wonderland.",
+              "A mysterious potion.",
+              "A little cake.",
+              "The Queen of Hearts.",
+              "Hello, Alice!",
+              "In Wonderland."
+            ],
+            "rephrased": [
+              "Wone Wellanted on.",
+              "A mirl.",
+              "A wastill.",
+              "The Mad Hatter."
+            ],
+            "withheld": [
+              "To A wastif.",
+              "Wonderland.",
+              "The Queen of Hearts.",
+              "Ture greal of A was of Alice of Alice."
+            ]
+          }
+        }
+      ],
+      "mean_and_sample_sd": {
+        "train": [
+          10,
+          0.0
+        ],
+        "rephrased": [
+          1,
+          0.0
+        ],
+        "withheld": [
+          0,
+          0.0
+        ]
+      }
+    }
+  }
+}
