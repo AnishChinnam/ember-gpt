@@ -100,6 +100,44 @@ svg {
   width: 100%;
   display: block;
 }
+#loss {
+  overflow: visible;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#loss text {
+  fill: #a8968a;
+}
+#loss polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#loss circle {
+  fill: currentColor;
+  stroke: #181412;
+  stroke-width: 3;
+  paint-order: stroke;
+}
+#loss .train {
+  color: #dbccba;
+}
+#loss .valid {
+  color: #ff8250;
+}
+#loss .valid polyline {
+  stroke-width: 3;
+}
+#loss .cursor {
+  stroke: #755647;
+  stroke-dasharray: 2 4;
+}
+#score {
+  display: block;
+  color: #d1bdab;
+}
 main span,
 #tag,
 small {
@@ -192,4 +230,9 @@ meter::-webkit-meter-optimum-value {
   .output {
     padding: 24px;
   }
+}
+/* Line the slider thumb up with the chart's plotted steps (viewBox x 40 to 590 of 610). */
+#step {
+  width: auto;
+  margin-inline: 6.5% 3.3%;
 }

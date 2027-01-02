@@ -4,26 +4,44 @@ const $ = (id) => document.getElementById(id),
 $("params").textContent = r.parameters.toLocaleString("en-US");
 $("runtime").textContent = r.total_seconds + " s";
 const points = r.points,
-  x = (i) => 38 + (i * 552) / (points.length - 1),
-  y = (v) => 225 - v * 34;
-$("step").max = points.length - 1;
-$("step").value = points.length - 1;
+  last = points.length - 1,
+  x = (i) => 40 + (i * 550) / last,
+  // Loss never drops below 1 nat per byte here, so start the axis there.
+  y = (v) => 16 + (6 - v) * 40;
+$("step").max = last;
+$("step").value = last;
 function plot() {
   const k = +$("step").value,
-    p = points[k];
-  $("score").textContent =
-    "Step " + p[0] + "  /  " + p[1].toFixed(3) + "  /  " + p[2].toFixed(3);
+    p = points[k],
+    label =
+      "Step " +
+      p[0].toLocaleString("en-US") +
+      " · training " +
+      p[1].toFixed(3) +
+      " · validation " +
+      p[2].toFixed(3) +
+      " nats per byte";
+  $("score").textContent = label;
+  $("step").setAttribute("aria-valuetext", label);
   $("loss").innerHTML =
-    [0, 2, 4, 6]
+    [1, 2, 3, 4, 5, 6]
       .map(
         (v) =>
-          `<path d="M38 ${y(v)}H590" stroke="#514137"/><text x="8" y="${y(v) + 5}" fill="#eee">${v}</text>`,
+          `<path d="M40 ${y(v)}H590" stroke="#3b2f28"/><text x="26" y="${y(v) + 4}" text-anchor="end">${v}</text>`,
       )
       .join("") +
-    [1, 2]
+    [0, last / 2, last]
+      .map(
+        (i, n) =>
+          `<text x="${x(i)}" y="250" text-anchor="${["start", "middle", "end"][n]}">${points[i][0].toLocaleString("en-US")}${n === 2 ? " steps" : ""}</text>`,
+      )
+      .join("") +
+    `<path class="cursor" d="M${x(k)} 16V216"/>` +
+    // Draw the thin training line over the thicker validation line.
+    [2, 1]
       .map(
         (j) =>
-          `<g stroke="${j === 1 ? "#dbccba" : "#ff8250"}"><polyline fill="none" stroke-width="3" points="${points.map((p, i) => x(i) + "," + y(p[j])).join(" ")}"/><circle cx="${x(k)}" cy="${y(p[j])}" r="6"/></g>`,
+          `<g class="${j === 1 ? "train" : "valid"}"><polyline points="${points.map((p, i) => x(i) + "," + y(p[j])).join(" ")}"/><circle cx="${x(k)}" cy="${y(p[j])}" r="5"/></g>`,
       )
       .join("");
 }
