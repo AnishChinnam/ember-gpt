@@ -4,7 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Ember — A tiny language model</title>
-    <link rel="icon" href="data:," />
+    <meta
+      name="description"
+      content="A 282K-parameter byte-level transformer trained from scratch on Alice's Adventures in Wonderland. Run it in your browser and see where memorization stops."
+    />
+    <meta name="theme-color" content="#181412" />
+    <meta property="og:title" content="Ember — A tiny language model" />
+    <meta
+      property="og:description"
+      content="A byte-level GPT trained from random weights, with a fine-tuning vs LoRA seed study and live browser inference."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff673a' d='M16 2C9 11 6 16 6 21a10 10 0 0 0 20 0c0-5-3-10-10-19Z'/%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="style.css" />
     <script defer src="run.js"></script>
     <script defer src="lab.js"></script>
@@ -130,6 +143,39 @@
           <label
             >LoRA · 12,040 weights<meter value="12040" max="282113"></meter
           ></label>
+        </div>
+      </section>
+      <section id="seeds">
+        <div>
+          <h2>Does new wording survive a new seed?</h2>
+          <p>
+            I withheld two facts, tuned on the ten remaining pairs and repeated
+            each run with seeds 41, 42 and 43. Copying the answer of the most
+            similar training question beat both tuned models on reworded
+            questions.
+          </p>
+          <a
+            href="https://github.com/AnishChinnam/ember-gpt/blob/main/seed-results.json"
+            >Inspect the seed study ↗</a
+          >
+        </div>
+        <div>
+          <label
+            >Nearest question · 3 of 4 reworded<meter value="3" max="4"></meter
+          ></label>
+          <label
+            >Full fine-tuning · 1.33 ± 0.58 of 4<meter
+              value="1.33"
+              max="4"
+            ></meter
+          ></label>
+          <label
+            >LoRA · 1 ± 0 of 4<meter value="1" max="4"></meter
+          ></label>
+          <small
+            >Exact matches, mean ± sample SD over three seeds. All three
+            methods scored 0 of 4 on the withheld facts.</small
+          >
         </div>
       </section>
       <footer>

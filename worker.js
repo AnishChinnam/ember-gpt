@@ -1,15 +1,30 @@
 // Single-token decoder with per-layer key/value caches.
-const weights = Promise.all([
-  fetch("layout.json").then((r) => r.json()),
-  fetch("ember.bin").then((r) => r.arrayBuffer()),
-]).then(([index, b]) =>
-  Object.fromEntries(
-    Object.entries(index).map(([k, [i, n]]) => [
-      k,
-      new Float32Array(b, 4 * i, n),
-    ]),
-  ),
-);
+let weights;
+function load() {
+  const get = (path) =>
+    fetch(path).then((r) => {
+      if (r.ok === false) throw Error(path + " returned " + r.status);
+      return r;
+    });
+  weights ||= Promise.all([
+    get("layout.json").then((r) => r.json()),
+    get("ember.bin").then((r) => r.arrayBuffer()),
+  ])
+    .then(([index, b]) =>
+      Object.fromEntries(
+        Object.entries(index).map(([k, [i, n]]) => [
+          k,
+          new Float32Array(b, 4 * i, n),
+        ]),
+      ),
+    )
+    .catch(() => {
+      weights = null; // let the next question retry the download
+      throw Error("Could not load the model weights. Try again.");
+    });
+  return weights;
+}
+load();
 function decode(w, text) {
   const bytes = new TextEncoder().encode(text.trim());
   if (!bytes.length || bytes.length > 80)
@@ -84,7 +99,7 @@ function decode(w, text) {
 }
 onmessage = async (e) => {
   try {
-    postMessage({ answer: decode(await weights, e.data) });
+    postMessage({ answer: decode(await load(), e.data) });
   } catch (err) {
     postMessage({ error: err.message });
   }

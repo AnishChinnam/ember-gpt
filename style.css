@@ -16,6 +16,8 @@ body {
     16px/1.5 Plex,
     sans-serif;
   margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 main,
 header {
@@ -37,6 +39,11 @@ header {
 }
 header b {
   gap: 10px;
+}
+/* 44px tall hit areas without changing the header's height. */
+header nav a {
+  padding-block: 12px;
+  margin-block: -12px;
 }
 i {
   width: 16px;
@@ -77,6 +84,7 @@ h2 {
 }
 p {
   max-width: 37ch;
+  text-wrap: pretty;
   color: #dbccba;
   font-size: clamp(16px, 1.38vw, 20px);
 }
@@ -99,6 +107,44 @@ p {
 svg {
   width: 100%;
   display: block;
+}
+#loss {
+  overflow: visible;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#loss text {
+  fill: #a8968a;
+}
+#loss polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#loss circle {
+  fill: currentColor;
+  stroke: #181412;
+  stroke-width: 3;
+  paint-order: stroke;
+}
+#loss .train {
+  color: #dbccba;
+}
+#loss .valid {
+  color: #ff8250;
+}
+#loss .valid polyline {
+  stroke-width: 3;
+}
+#loss .cursor {
+  stroke: #755647;
+  stroke-dasharray: 2 4;
+}
+#score {
+  display: block;
+  color: #d1bdab;
 }
 main span,
 #tag,
@@ -161,8 +207,25 @@ meter {
   height: 24px;
   margin: 10px 0 26px;
 }
+meter::-webkit-meter-bar {
+  background: #2e241e;
+  border: 0;
+  border-radius: 6px;
+}
 meter::-webkit-meter-optimum-value {
   background: #fb7647;
+  border-radius: 6px;
+}
+@supports (-moz-appearance: none) {
+  meter {
+    height: 10px;
+    background: #2e241e;
+    border-radius: 6px;
+  }
+  meter::-moz-meter-bar {
+    background: #fb7647;
+    border-radius: 6px;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -173,7 +236,7 @@ meter::-webkit-meter-optimum-value {
   header {
     font-size: 14px;
   }
-  nav a:first-child {
+  header nav a:first-child {
     display: none;
   }
 
@@ -191,5 +254,27 @@ meter::-webkit-meter-optimum-value {
   }
   .output {
     padding: 24px;
+  }
+}
+/* Line the slider thumb centre up with the chart's plotted steps (viewBox x 40 to 590 of 610);
+   8px is half the thumb. */
+#step {
+  width: calc(90.2% + 16px);
+  margin-inline: calc(6.5% - 8px) 0;
+}
+#seeds small {
+  display: block;
+  max-width: 44ch;
+  color: #a8968a;
+  text-wrap: pretty;
+}
+:is(input, select):focus-visible {
+  outline: 2px solid #ff9367;
+  outline-offset: 2px;
+}
+/* The chart scales down with its column, so its labels need larger viewBox units on phones. */
+@media (max-width: 720px) {
+  #loss {
+    font-size: 20px;
   }
 }
